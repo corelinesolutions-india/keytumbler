@@ -336,8 +336,7 @@ a:hover {
   min-width: 0;
   min-height: 62px;
   padding: 14px 16px;
-  display: flex;
-  align-items: center;
+  display: block;
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-weight: 600;
   font-size: clamp(1.125rem, 2vw, 1.5rem);
@@ -546,6 +545,7 @@ a:hover {
   transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
   max-width: 100%;
   text-align: center;
+  text-decoration: none;
 }
 
 .chip:hover {
