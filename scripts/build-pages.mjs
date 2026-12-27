@@ -4,7 +4,7 @@ import path from "node:path";
 
 const REPO = "/workspace/tier1-portfolio/repos/keytumbler";
 const ORIGIN = "https://keytumbler.vercel.app";
-const SW_CACHE = "keytumbler-v1-20261227";
+const SW_CACHE = "keytumbler-v2-20261227";
 const INDEXNOW_KEY = "0ea3fda9c352e52d9ecc119c1f45024a";
 const GSC_META = "tOJptyvaE9GlFDanRX7YAf15_Y9Ti-y9KfUM5iKymT0";
 const TODAY = "2026-12-27";

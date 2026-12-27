@@ -2,9 +2,35 @@
 // SECURITY INVARIANT: Never renders or accepts any generated password/secret!
 // Only renders policy parameters, entropy bits, crack-time estimate, and site URL.
 
-import { computePolicyEntropy, getEntropyTier, formatCrackTime, describePolicy } from "./crypto.js";
+import { computePolicyEntropy, getEntropyTier, formatCrackTime, describePolicy, sanitizePolicy } from "./crypto.js";
 
-export function renderPolicyCardCanvas(policy, pageTitle = "Keytumbler Password Policy") {
+export function policyCardHeading(policy, context = "") {
+  const p = sanitizePolicy(policy);
+  if (p.mode === "checker") return "Offline Password Strength Audit";
+  if (p.mode === "passphrase") {
+    if (p.titleCase || p.appendDigit) {
+      const extras = [];
+      if (p.titleCase) extras.push("Title-Case");
+      if (p.appendDigit) extras.push("+ Digit");
+      return `${p.words}-Word Memorable ${extras.join(" ")} Policy`;
+    }
+    return `${p.words}-Word Diceware Passphrase Policy`;
+  }
+  if (p.mode === "pin") return `${p.length}-Digit CSPRNG PIN Policy`;
+  if (p.mode === "apikey") {
+    const fmt = p.apiFormat === "base64url" ? "Base64url" : "Hex";
+    return `${p.apiBits}-Bit ${fmt} API Token Policy`;
+  }
+  if (context === "wifi" && p.noAmbiguous) {
+    return `${p.length}-Char Wi-Fi Password Policy`;
+  }
+  const full = p.upper && p.lower && p.digits && p.symbols && !p.noAmbiguous;
+  if (full) return `${p.length}-Char Full-Pool Password Policy`;
+  if (p.noAmbiguous) return `${p.length}-Char No-Ambiguous Password Policy`;
+  return `${p.length}-Char Password Policy`;
+}
+
+export function renderPolicyCardCanvas(policy, pageTitle = "Keytumbler Password Policy", context = "") {
   const canvas = document.createElement("canvas");
   canvas.width = 1200;
   canvas.height = 630;
@@ -65,7 +91,8 @@ export function renderPolicyCardCanvas(policy, pageTitle = "Keytumbler Password 
   // Policy heading
   ctx.fillStyle = "#14191F";
   ctx.font = '700 38px "Space Grotesk", sans-serif';
-  ctx.fillText(truncateText(pageTitle, 44), 88, 186);
+  const heading = policyCardHeading(policy, context);
+  ctx.fillText(truncateText(heading || pageTitle, 44), 88, 186);
 
   // Gunmetal Cipher Policy Barrel (shows POLICY SPEC only — never a secret!)
   roundRect(ctx, 88, 214, 1024, 118, 14);

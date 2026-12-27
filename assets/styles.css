@@ -103,6 +103,11 @@ body {
   color: #FFFFFF;
 }
 
+code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 a {
   color: var(--cta);
   text-decoration-thickness: 1.5px;

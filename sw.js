@@ -1,4 +1,4 @@
-const CACHE_NAME = "keytumbler-v1-20261227";
+const CACHE_NAME = "keytumbler-v2-20261227";
 const PRECACHE = [
   "/",
   "/strong-password-generator",

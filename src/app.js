@@ -482,7 +482,8 @@ function initWorkbench(el) {
   // Download 1200x630 PNG Policy & Entropy Audit Card (ZERO secret printed!)
   if (cardBtn) {
     cardBtn.addEventListener("click", () => {
-      const canvas = renderPolicyCardCanvas(policy, pageTitle);
+      const context = window.location.pathname.includes("wifi") ? "wifi" : "";
+      const canvas = renderPolicyCardCanvas(policy, pageTitle, context);
       const link = document.createElement("a");
       link.download = `keytumbler-policy-${policy.mode}.png`;
       link.href = canvas.toDataURL("image/png");
