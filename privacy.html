@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy &amp; Zero-Storage Security — Keytumbler</title>
+  <meta name="description" content="Keytumbler generates and audits passwords 100% locally in your browser. Zero secrets are transmitted, logged, or stored in localStorage, cookies, or URL hashes." />
+  
+  <meta name="google-site-verification" content="tOJptyvaE9GlFDanRX7YAf15_Y9Ti-y9KfUM5iKymT0" />
+  <link rel="canonical" href="https://keytumbler.vercel.app/privacy" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Keytumbler" />
+  <meta property="og:title" content="Privacy &amp; Zero-Storage Security — Keytumbler" />
+  <meta property="og:description" content="Keytumbler generates and audits passwords 100% locally in your browser. Zero secrets are transmitted, logged, or stored in localStorage, cookies, or URL hashes." />
+  <meta property="og:url" content="https://keytumbler.vercel.app/privacy" />
+  <meta property="og:image" content="https://keytumbler.vercel.app/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Privacy &amp; Zero-Storage Security — Keytumbler" />
+  <meta name="twitter:description" content="Keytumbler generates and audits passwords 100% locally in your browser. Zero secrets are transmitted, logged, or stored in localStorage, cookies, or URL hashes." />
+  <meta name="twitter:image" content="https://keytumbler.vercel.app/og.jpg" />
+  <meta name="theme-color" content="#1D232A" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preload" href="/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/jetbrains-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://keytumbler.vercel.app/#website","url":"https://keytumbler.vercel.app/","name":"Keytumbler"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Keytumbler","item":"https://keytumbler.vercel.app/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://keytumbler.vercel.app/privacy"}]}]}</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to tool</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand-link" href="/">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#1D232A"/>
+        <rect x="6" y="20" width="5" height="24" rx="2" fill="#B87914"/>
+        <rect x="53" y="20" width="5" height="24" rx="2" fill="#B87914"/>
+        <rect x="14" y="16" width="36" height="32" rx="6" fill="#13181D"/>
+        <rect x="20" y="24" width="12" height="5" rx="2" fill="#F8FAFC"/>
+        <rect x="35" y="24" width="9" height="5" rx="2" fill="#F2C15A"/>
+        <rect x="20" y="34" width="9" height="5" rx="2" fill="#7AD7C7"/>
+        <rect x="32" y="34" width="12" height="5" rx="2" fill="#F8FAFC"/>
+      </svg>
+      <span>Keytumbler</span>
+    </a>
+    <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary"><a href="/">Password</a><a href="/passphrase-generator">Passphrase</a><a href="/wifi-password-generator">Wi-Fi</a><a href="/pin-generator">PIN</a><a href="/api-key-generator">API Key</a><a href="/password-strength-checker">Strength</a></nav>
+  </div>
+</header>
+<main id="main-content" class="page-main">
+  <article class="prose-card">
+    <h1>Privacy &amp; Zero-Storage Security</h1>
+    <p>Keytumbler is engineered so that no password, passphrase, PIN, Wi-Fi key, API token, or strength-checker input ever leaves your device or persists on disk.</p>
+
+    <h2>1. Local-Only Execution</h2>
+    <p>All generation and offline strength analysis run entirely inside your browser via <code>window.crypto.getRandomValues()</code>. All fonts (Space Grotesk, JetBrains Mono, Plus Jakarta Sans) and the 1,024-word Diceware dictionary are self-hosted—zero third-party font CDNs or ad trackers are loaded.</p>
+
+    <h2>2. Zero Secret Persistence</h2>
+    <ul>
+      <li><strong>Untouched page load:</strong> Writes <code>0</code> keys to <code>localStorage</code>.</li>
+      <li><strong>Saved policy preferences:</strong> When you toggle a rule or click <em>Save default policy</em>, only non-secret rule metadata (mode, length, pool flags) is saved under <code>keytumbler_policy_v1</code>.</li>
+      <li><strong>Policy links (<code>#s=</code>):</strong> Encode only policy settings—never a generated credential.</li>
+      <li><strong>Policy Audit Card PNG:</strong> Exports only policy parameters, Shannon entropy, and crack-time estimates—never an actual password.</li>
+    </ul>
+
+    <h2>3. Privacy-Respecting Page Analytics</h2>
+    <p>Keytumbler uses cookie-free Vercel Web Analytics solely to measure aggregate page traffic (page views and referrers). It does not read form inputs, clipboard contents, or generated credentials.</p>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-copy">Keytumbler · 100% browser-side CSPRNG · Zero secrets stored or transmitted.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/">Password</a>
+      <a href="/strong-password-generator">Strong 20-Char</a>
+      <a href="/passphrase-generator">Passphrase</a>
+      <a href="/wifi-password-generator">Wi-Fi</a>
+      <a href="/api-key-generator">API Key</a>
+      <a href="/password-strength-checker">Strength</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<script type="module" src="/src/app.js"></script>
+</body>
+</html>
